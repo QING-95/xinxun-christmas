@@ -401,6 +401,17 @@ body .xm-retry{top:55%;left:50%;right:auto;transform:translate(-50%,-50%)}
 #xm-card-maker .xm-card-wallstage:has(.xm-room:not([hidden])) .xm-card-wall{height:min(51dvh,490px)}
 #xm-card-maker .xm-card-wallstage:has(.xm-room:not([hidden])) .xm-card-wall-card{width:min(65vw,30dvh,289px)}
 @media(max-width:420px){#xm-card-maker .xm-room{gap:9px;padding:8px 11px;font-size:12px}}
+</style><style>
+#xm-share-dialog{position:fixed;inset:0;margin:auto;width:min(90vw,375px);height:max-content;padding:24px 22px 18px;color:#f5e8d6;background:linear-gradient(145deg,#292034,#171421);border:1px solid #f1c68770;border-radius:20px;font:400 14px/1.65 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;box-shadow:0 24px 70px #000b}
+#xm-share-dialog::backdrop{background:#070619aa;backdrop-filter:blur(8px)}
+#xm-share-dialog h2{margin:0;font-size:18px;font-weight:500;letter-spacing:.09em}
+#xm-share-dialog p{margin:10px 0;font-size:13px;color:#d9c8b5}
+#xm-share-dialog #xm-share-wish{overflow-wrap:anywhere;color:#ffe0a4;font-size:17px}
+#xm-share-url{width:100%;border:1px solid #f6dbaa40;border-radius:10px;min-height:42px;padding:0 10px;background:#0e0c19;color:#ead8c3;font:16px/1.35 system-ui,sans-serif}
+#xm-share-dialog div{display:flex;gap:10px;margin-top:17px}
+#xm-share-dialog button{flex:1;min-height:42px}
+#xm-share-dialog [data-share-copy]{color:#271923;background:#f1ca98;font-weight:600}
+#xm-share-info:not(:empty){display:block;margin:12px 0 0;text-align:center;color:#ffe2ba}
 </style></head><body><xmas-tree data-dawn class="stage" data-medium="screen" data-mode="tree" data-title="心讯 · 圣诞" data-credit="把想念挂上树" data-astro-cid-6jukbrj4="true"><canvas class="canvas" aria-hidden="true" data-tree-canvas data-astro-cid-6jukbrj4></canvas><canvas class="xm-starlight" aria-hidden="true"></canvas><script>
 (()=>{
 // 开场与 WebGL 共用场景时钟、树顶及树底的屏幕投影。结束后释放画布。
@@ -671,8 +682,17 @@ function createStarlight(stage) {
         <input class="xm-hue" id="xm-hue" type="range" min="0" max="359" step="1" value="0" aria-label="色相">
         <button type="button" class="xm-picker-done" id="xm-picker-done">好了</button>
       </div>
-      <div class="corner" data-astro-cid-6jukbrj4><aside class="lens" aria-label="手势" data-astro-cid-t3cbkqji><button type="button" class="peek" data-action="lens" data-astro-cid-t3cbkqji><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-t3cbkqji><path d="M2.5 12c1-2.8 4.5-7 9.5-7s8.5 4.2 9.5 7c-1 2.8-4.5 7-9.5 7s-8.5-4.2-9.5-7Z"/><circle cx="12" cy="12" r="3"/></svg>显示画面</button><div class="frame" data-astro-cid-t3cbkqji><video muted playsinline data-hand-video data-astro-cid-t3cbkqji></video><canvas width="320" height="240" aria-hidden="true" data-hand-lens data-astro-cid-t3cbkqji></canvas><button type="button" class="knob hide" data-action="lens" aria-label="隐藏画面" title="隐藏画面" data-astro-cid-t3cbkqji><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-t3cbkqji><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4.2 9.5 7-.4 1.1-1.2 2.5-2.4 3.7M6.6 6.6C4.6 7.9 3.1 9.9 2.5 12c1 2.8 4.5 7 9.5 7 1.9 0 3.6-.6 5-1.5"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button><button type="button" class="knob tint" data-lens-color aria-pressed="false" aria-label="彩色画面" title="彩色画面" data-astro-cid-t3cbkqji><span aria-hidden="true" data-astro-cid-t3cbkqji></span></button></div><ul class="legend" data-astro-cid-t3cbkqji><li data-g="fist" data-astro-cid-t3cbkqji><span data-astro-cid-t3cbkqji>握拳</span>聚树</li><li data-g="open" data-astro-cid-t3cbkqji><span data-astro-cid-t3cbkqji>张开</span>散成星河 / 放回</li><li data-g="pinch" data-astro-cid-t3cbkqji><span data-astro-cid-t3cbkqji>捏住</span>拿起贺卡</li><li data-g="move" data-astro-cid-t3cbkqji><span data-astro-cid-t3cbkqji>左右移</span>转动</li><li data-g="flip" data-astro-cid-t3cbkqji><span data-astro-cid-t3cbkqji>再握拳</span>翻贺卡</li></ul></aside></div><span class="cursor" aria-hidden="true" data-astro-cid-6jukbrj4></span><div class="dock" data-astro-cid-6jukbrj4><div class="toolbar" role="toolbar" aria-label="圣诞树" data-astro-cid-bwl4645o><button type="button" class="pill" data-action="mode" data-astro-cid-h63hbiql><span class="when-tree" data-astro-cid-bwl4645o><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c.7 5 4.5 8.8 9.5 9.5-5 .7-8.8 4.5-9.5 9.5-.7-5-4.5-8.8-9.5-9.5 5-.7 8.8-4.5 9.5-9.5Z"/></svg>散开</span><span class="when-galaxy" data-astro-cid-bwl4645o><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 13.5h3.5L5.5 19h13l-3-5.5H19L12 3Z"/><path d="M12 19v2.5"/></svg>聚合</span></button><button type="button" class="pill" data-action="upload" data-astro-cid-h63hbiql><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="8.5" cy="9.5" r="1.4"/><path d="M4.5 17.5l4-4 3.2 3.2 2.6-2.6 5 5"/></svg>照片</button><button type="button" class="pill" data-action="ornament" data-astro-cid-h63hbiql><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6V4a2 2 0 1 0-2-2M9 7V5h6v2"/><circle cx="12" cy="14" r="7.8"/><path d="M9 14h6m-3-3v6"/></svg>挂件</button><button type="button" class="pill" data-action="card" data-astro-cid-h63hbiql><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9.5 12 15l9-5.5"/><path d="M8 4.5h8"/></svg>贺卡</button><button type="button" class="pill" data-action="gesture" aria-pressed="false" data-astro-cid-h63hbiql><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11.5V5.5a1.5 1.5 0 0 1 3 0v5"/><path d="M11 10V4a1.5 1.5 0 0 1 3 0v6"/><path d="M14 10.5V6a1.5 1.5 0 0 1 3 0v7.5c0 4.1-2.9 7-6.6 7-2.4 0-4-1.1-5.3-3.1L3.4 13.6a1.5 1.5 0 0 1 2.5-1.6L8 14.5"/></svg>手势</button><button type="button" class="pill" popovertarget="xmas-settings" data-more data-astro-cid-h63hbiql><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg>更多</button><!-- 音乐与音效各自开关；音乐可以换成自己的，也能换回默认的八音盒。浮层浮在顶层，点别处自己收起 --><div class="menu" id="xmas-sound" popover data-astro-cid-bwl4645o><button type="button" class="pill" data-action="music" aria-pressed="true" data-astro-cid-h63hbiql>音乐</button><button type="button" class="pill" data-action="effects" aria-pressed="true" data-astro-cid-h63hbiql>音效</button><button type="button" class="pill" data-action="track" data-astro-cid-h63hbiql>换成我的音乐</button><button type="button" class="pill default-track" data-action="default-track" data-astro-cid-h63hbiql>换回八音盒</button><input class="visually-hidden" type="file" accept=".mp3,.m4a,.aac,.wav,audio/mpeg,audio/mp4,audio/x-m4a,audio/aac,audio/wav,audio/x-wav" tabindex="-1" aria-hidden="true" data-music-input data-astro-cid-bwl4645o></div><!-- 不常用的操作：分享链接、分享文件、主题、全屏、隐藏界面 --><div class="menu" id="xmas-settings" popover data-astro-cid-bwl4645o><button type="button" class="pill" popovertarget="xmas-sound" data-astro-cid-h63hbiql>声音</button><button type="button" class="pill" data-action="greeting" data-astro-cid-h63hbiql>祝福语</button><button type="button" class="pill" data-theme-open data-astro-cid-h63hbiql>主题</button><button type="button" class="pill" data-action="fullscreen" aria-pressed="false" data-astro-cid-h63hbiql>全屏</button><button type="button" class="pill" data-action="clean" aria-pressed="false" data-astro-cid-h63hbiql>隐藏界面</button><button type="button" class="pill" data-remove-all data-astro-cid-h63hbiql>全部取下</button><button type="button" class="pill" data-restore-all hidden data-astro-cid-h63hbiql>撤销取下</button></div><!-- 主题：树、灯、球饰、天空与界面金色整套换掉 --><div class="menu theme-panel" id="xmas-theme" popover="manual" data-astro-cid-bwl4645o><div class="presets" data-astro-cid-bwl4645o><button type="button" class="preset" data-theme-pick="rose" data-keys="#e8879b,#f2b15c,#e8879b,#7fc4d8" aria-pressed="true" data-astro-cid-bwl4645o><span class="swatch" aria-hidden="true" data-astro-cid-bwl4645o></span>玫瑰金</button><button type="button" class="preset" data-theme-pick="pine" data-keys="#0d8047,#ff9938,#d10d14,#29dba0" aria-pressed="false" data-astro-cid-bwl4645o><span class="swatch" aria-hidden="true" data-astro-cid-bwl4645o></span>松林</button><button type="button" class="preset" data-theme-pick="frost" data-keys="#478aff,#c7dbff,#5299ff,#4dd1ff" aria-pressed="false" data-astro-cid-bwl4645o><span class="swatch" aria-hidden="true" data-astro-cid-bwl4645o></span>霜雪</button><button type="button" class="preset" data-theme-pick="dream" data-keys="#8538f2,#dbb3ff,#5c6bff,#6b9eff" aria-pressed="false" data-astro-cid-bwl4645o><span class="swatch" aria-hidden="true" data-astro-cid-bwl4645o></span>星梦</button><button type="button" class="preset" data-theme-pick="champagne" data-keys="#c9784a,#e8a45c,#f5cf9a,#ffd9ae" aria-pressed="false" data-astro-cid-bwl4645o><span class="swatch" aria-hidden="true" data-astro-cid-bwl4645o></span>香槟</button><button type="button" class="preset" data-theme-pick="custom" aria-pressed="false" data-astro-cid-bwl4645o><span class="swatch" aria-hidden="true" data-astro-cid-bwl4645o></span>自定义</button></div><div class="tones" data-astro-cid-bwl4645o><label class="tone" data-astro-cid-bwl4645o><input type="color" value="#f03d99" data-tone="0" aria-label="树的颜色" data-astro-cid-bwl4645o><span data-astro-cid-bwl4645o>树</span></label><label class="tone" data-astro-cid-bwl4645o><input type="color" value="#ff8f2e" data-tone="1" aria-label="灯光的颜色" data-astro-cid-bwl4645o><span data-astro-cid-bwl4645o>灯光</span></label><label class="tone" data-astro-cid-bwl4645o><input type="color" value="#f03d99" data-tone="2" aria-label="点缀的颜色" data-astro-cid-bwl4645o><span data-astro-cid-bwl4645o>点缀</span></label><label class="tone" data-astro-cid-bwl4645o><input type="color" value="#29a8ff" data-tone="3" aria-label="天空的颜色" data-astro-cid-bwl4645o><span data-astro-cid-bwl4645o>天空</span></label></div><button type="button" class="pill theme-done" data-theme-done data-astro-cid-h63hbiql>完成</button></div><!-- 照片和视频挂上树，音乐换成背景音乐 --><input class="visually-hidden" type="file" accept="image/*,video/*,audio/*" multiple tabindex="-1" aria-hidden="true" data-upload-input data-astro-cid-bwl4645o></div></div><button type="button" class="pill reveal" data-action="clean" data-astro-cid-h63hbiql>显示界面</button><div class="tray" data-astro-cid-6jukbrj4><p class="toast" role="status" data-toast data-astro-cid-6jukbrj4></p><div class="writer" data-astro-cid-6jukbrj4><input class="note" type="text" maxlength="30" enterkeyhint="done" placeholder="写下你的祝福（最多30字）" aria-label="祝福语" autocomplete="off" data-greeting-input data-astro-cid-6jukbrj4><button type="button" class="pill" data-action="greeting-done" data-astro-cid-h63hbiql>完成</button></div><div class="focus-bar" data-astro-cid-6jukbrj4><input class="note" type="text" maxlength="20" placeholder="在照片下面写点什么" aria-label="照片下面的字" autocomplete="off" data-caption-input data-astro-cid-6jukbrj4><button type="button" class="pill" data-action="edit-card" data-astro-cid-h63hbiql>编辑</button><button type="button" class="pill" data-action="release" data-astro-cid-h63hbiql>放回</button><button type="button" class="pill remove" data-action="remove" data-astro-cid-h63hbiql>取下</button></div></div><div class="drop" aria-hidden="true" data-astro-cid-6jukbrj4><p data-astro-cid-6jukbrj4>松手，交给这棵树</p></div>
-      <dialog id="xm-remove-all" aria-labelledby="xm-remove-title" aria-describedby="xm-remove-details">
+      <div class="corner" data-astro-cid-6jukbrj4><aside class="lens" aria-label="手势" data-astro-cid-t3cbkqji><button type="button" class="peek" data-action="lens" data-astro-cid-t3cbkqji><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-t3cbkqji><path d="M2.5 12c1-2.8 4.5-7 9.5-7s8.5 4.2 9.5 7c-1 2.8-4.5 7-9.5 7s-8.5-4.2-9.5-7Z"/><circle cx="12" cy="12" r="3"/></svg>显示画面</button><div class="frame" data-astro-cid-t3cbkqji><video muted playsinline data-hand-video data-astro-cid-t3cbkqji></video><canvas width="320" height="240" aria-hidden="true" data-hand-lens data-astro-cid-t3cbkqji></canvas><button type="button" class="knob hide" data-action="lens" aria-label="隐藏画面" title="隐藏画面" data-astro-cid-t3cbkqji><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" data-astro-cid-t3cbkqji><path d="M3 3l18 18"/><path d="M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4.2 9.5 7-.4 1.1-1.2 2.5-2.4 3.7M6.6 6.6C4.6 7.9 3.1 9.9 2.5 12c1 2.8 4.5 7 9.5 7 1.9 0 3.6-.6 5-1.5"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button><button type="button" class="knob tint" data-lens-color aria-pressed="false" aria-label="彩色画面" title="彩色画面" data-astro-cid-t3cbkqji><span aria-hidden="true" data-astro-cid-t3cbkqji></span></button></div><ul class="legend" data-astro-cid-t3cbkqji><li data-g="fist" data-astro-cid-t3cbkqji><span data-astro-cid-t3cbkqji>握拳</span>聚树</li><li data-g="open" data-astro-cid-t3cbkqji><span data-astro-cid-t3cbkqji>张开</span>散成星河 / 放回</li><li data-g="pinch" data-astro-cid-t3cbkqji><span data-astro-cid-t3cbkqji>捏住</span>拿起贺卡</li><li data-g="move" data-astro-cid-t3cbkqji><span data-astro-cid-t3cbkqji>左右移</span>转动</li><li data-g="flip" data-astro-cid-t3cbkqji><span data-astro-cid-t3cbkqji>再握拳</span>翻贺卡</li></ul></aside></div><span class="cursor" aria-hidden="true" data-astro-cid-6jukbrj4></span><div class="dock" data-astro-cid-6jukbrj4><div class="toolbar" role="toolbar" aria-label="圣诞树" data-astro-cid-bwl4645o><button type="button" class="pill" data-action="mode" data-astro-cid-h63hbiql><span class="when-tree" data-astro-cid-bwl4645o><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5c.7 5 4.5 8.8 9.5 9.5-5 .7-8.8 4.5-9.5 9.5-.7-5-4.5-8.8-9.5-9.5 5-.7 8.8-4.5 9.5-9.5Z"/></svg>散开</span><span class="when-galaxy" data-astro-cid-bwl4645o><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 13.5h3.5L5.5 19h13l-3-5.5H19L12 3Z"/><path d="M12 19v2.5"/></svg>聚合</span></button><button type="button" class="pill" data-action="upload" data-astro-cid-h63hbiql><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="8.5" cy="9.5" r="1.4"/><path d="M4.5 17.5l4-4 3.2 3.2 2.6-2.6 5 5"/></svg>照片</button><button type="button" class="pill" data-action="ornament" data-astro-cid-h63hbiql><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6V4a2 2 0 1 0-2-2M9 7V5h6v2"/><circle cx="12" cy="14" r="7.8"/><path d="M9 14h6m-3-3v6"/></svg>挂件</button><button type="button" class="pill" data-action="card" data-astro-cid-h63hbiql><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9.5 12 15l9-5.5"/><path d="M8 4.5h8"/></svg>贺卡</button><button type="button" class="pill" data-action="gesture" aria-pressed="false" data-astro-cid-h63hbiql><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11.5V5.5a1.5 1.5 0 0 1 3 0v5"/><path d="M11 10V4a1.5 1.5 0 0 1 3 0v6"/><path d="M14 10.5V6a1.5 1.5 0 0 1 3 0v7.5c0 4.1-2.9 7-6.6 7-2.4 0-4-1.1-5.3-3.1L3.4 13.6a1.5 1.5 0 0 1 2.5-1.6L8 14.5"/></svg>手势</button><button type="button" class="pill" popovertarget="xmas-settings" data-more data-astro-cid-h63hbiql><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/></svg>更多</button><!-- 音乐与音效各自开关；音乐可以换成自己的，也能换回默认的八音盒。浮层浮在顶层，点别处自己收起 --><div class="menu" id="xmas-sound" popover data-astro-cid-bwl4645o><button type="button" class="pill" data-action="music" aria-pressed="true" data-astro-cid-h63hbiql>音乐</button><button type="button" class="pill" data-action="effects" aria-pressed="true" data-astro-cid-h63hbiql>音效</button><button type="button" class="pill" data-action="track" data-astro-cid-h63hbiql>换成我的音乐</button><button type="button" class="pill default-track" data-action="default-track" data-astro-cid-h63hbiql>换回八音盒</button><input class="visually-hidden" type="file" accept=".mp3,.m4a,.aac,.wav,audio/mpeg,audio/mp4,audio/x-m4a,audio/aac,audio/wav,audio/x-wav" tabindex="-1" aria-hidden="true" data-music-input data-astro-cid-bwl4645o></div><!-- 不常用的操作：分享链接、分享文件、主题、全屏、隐藏界面 --><div class="menu" id="xmas-settings" popover data-astro-cid-bwl4645o><button type="button" class="pill" popovertarget="xmas-sound" data-astro-cid-h63hbiql>声音</button><button type="button" class="pill" data-action="greeting" data-astro-cid-h63hbiql>祝福语</button><button type="button" class="pill" data-action="share" data-astro-cid-h63hbiql>分享祝福</button><button type="button" class="pill" data-theme-open data-astro-cid-h63hbiql>主题</button><button type="button" class="pill" data-action="fullscreen" aria-pressed="false" data-astro-cid-h63hbiql>全屏</button><button type="button" class="pill" data-action="clean" aria-pressed="false" data-astro-cid-h63hbiql>隐藏界面</button><button type="button" class="pill" data-remove-all data-astro-cid-h63hbiql>全部取下</button><button type="button" class="pill" data-restore-all hidden data-astro-cid-h63hbiql>撤销取下</button></div><!-- 主题：树、灯、球饰、天空与界面金色整套换掉 --><div class="menu theme-panel" id="xmas-theme" popover="manual" data-astro-cid-bwl4645o><div class="presets" data-astro-cid-bwl4645o><button type="button" class="preset" data-theme-pick="rose" data-keys="#e8879b,#f2b15c,#e8879b,#7fc4d8" aria-pressed="true" data-astro-cid-bwl4645o><span class="swatch" aria-hidden="true" data-astro-cid-bwl4645o></span>玫瑰金</button><button type="button" class="preset" data-theme-pick="pine" data-keys="#0d8047,#ff9938,#d10d14,#29dba0" aria-pressed="false" data-astro-cid-bwl4645o><span class="swatch" aria-hidden="true" data-astro-cid-bwl4645o></span>松林</button><button type="button" class="preset" data-theme-pick="frost" data-keys="#478aff,#c7dbff,#5299ff,#4dd1ff" aria-pressed="false" data-astro-cid-bwl4645o><span class="swatch" aria-hidden="true" data-astro-cid-bwl4645o></span>霜雪</button><button type="button" class="preset" data-theme-pick="dream" data-keys="#8538f2,#dbb3ff,#5c6bff,#6b9eff" aria-pressed="false" data-astro-cid-bwl4645o><span class="swatch" aria-hidden="true" data-astro-cid-bwl4645o></span>星梦</button><button type="button" class="preset" data-theme-pick="champagne" data-keys="#c9784a,#e8a45c,#f5cf9a,#ffd9ae" aria-pressed="false" data-astro-cid-bwl4645o><span class="swatch" aria-hidden="true" data-astro-cid-bwl4645o></span>香槟</button><button type="button" class="preset" data-theme-pick="custom" aria-pressed="false" data-astro-cid-bwl4645o><span class="swatch" aria-hidden="true" data-astro-cid-bwl4645o></span>自定义</button></div><div class="tones" data-astro-cid-bwl4645o><label class="tone" data-astro-cid-bwl4645o><input type="color" value="#f03d99" data-tone="0" aria-label="树的颜色" data-astro-cid-bwl4645o><span data-astro-cid-bwl4645o>树</span></label><label class="tone" data-astro-cid-bwl4645o><input type="color" value="#ff8f2e" data-tone="1" aria-label="灯光的颜色" data-astro-cid-bwl4645o><span data-astro-cid-bwl4645o>灯光</span></label><label class="tone" data-astro-cid-bwl4645o><input type="color" value="#f03d99" data-tone="2" aria-label="点缀的颜色" data-astro-cid-bwl4645o><span data-astro-cid-bwl4645o>点缀</span></label><label class="tone" data-astro-cid-bwl4645o><input type="color" value="#29a8ff" data-tone="3" aria-label="天空的颜色" data-astro-cid-bwl4645o><span data-astro-cid-bwl4645o>天空</span></label></div><button type="button" class="pill theme-done" data-theme-done data-astro-cid-h63hbiql>完成</button></div><!-- 照片和视频挂上树，音乐换成背景音乐 --><input class="visually-hidden" type="file" accept="image/*,video/*,audio/*" multiple tabindex="-1" aria-hidden="true" data-upload-input data-astro-cid-bwl4645o></div></div><button type="button" class="pill reveal" data-action="clean" data-astro-cid-h63hbiql>显示界面</button><div class="tray" data-astro-cid-6jukbrj4><p class="toast" role="status" data-toast data-astro-cid-6jukbrj4></p><div class="writer" data-astro-cid-6jukbrj4><input class="note" type="text" maxlength="30" enterkeyhint="done" placeholder="写下你的祝福（最多30字）" aria-label="祝福语" autocomplete="off" data-greeting-input data-astro-cid-6jukbrj4><button type="button" class="pill" data-action="greeting-done" data-astro-cid-h63hbiql>完成</button></div><div class="focus-bar" data-astro-cid-6jukbrj4><input class="note" type="text" maxlength="20" placeholder="在照片下面写点什么" aria-label="照片下面的字" autocomplete="off" data-caption-input data-astro-cid-6jukbrj4><button type="button" class="pill" data-action="edit-card" data-astro-cid-h63hbiql>编辑</button><button type="button" class="pill" data-action="release" data-astro-cid-h63hbiql>放回</button><button type="button" class="pill remove" data-action="remove" data-astro-cid-h63hbiql>取下</button></div></div><div class="drop" aria-hidden="true" data-astro-cid-6jukbrj4><p data-astro-cid-6jukbrj4>松手，交给这棵树</p></div>
+      <dialog id="xm-share-dialog" aria-labelledby="xm-share-title">
+  <h2 id="xm-share-title">分享祝福</h2>
+  <p id="xm-share-wish"></p>
+  <p>链接里只有祝福语和配色。收到链接的人都能查看，照片、挂件、贺卡和音乐留在你的浏览器里。</p>
+  <input readonly type="text" aria-label="祝福链接" id="xm-share-url" autocomplete="off">
+  <div><button type="button" class="pill" data-astro-cid-h63hbiql data-share-close>关闭</button>
+  <button type="button" class="pill" data-astro-cid-h63hbiql data-share-copy>复制链接</button></div>
+  <span id="xm-share-info" role="status"></span>
+</dialog>
+<dialog id="xm-remove-all" aria-labelledby="xm-remove-title" aria-describedby="xm-remove-details">
   <h2 id="xm-remove-title">全部取下？</h2>
   <p id="xm-remove-details"></p>
   <p id="xm-remove-status" role="alert" hidden></p>
@@ -1910,15 +1930,7 @@ void main() {
   async function incoming() {
     const embedded = document.getElementById(GIFT);
     if (embedded) return JSON.parse(embedded.textContent);
-    const id = online && new URLSearchParams(location.search).get('g');
-    if (!id) return null;
-    const response = await fetch('/api/share/' + encodeURIComponent(id));
-    if (response.status === 404) {
-      note('这份礼物已经过期了');
-      return null;
-    }
-    if (!response.ok) throw new Error('礼物读取失败 ' + response.status);
-    return response.json();
+    return null;
   }
 
   // 第一次打开一份礼物时，先把照片、音乐和祝福语放进这台浏览器，树再去读；之后的改动归对方自己
@@ -1930,7 +1942,7 @@ void main() {
     return settings;
   };
   const ready = (async () => {
-    const id = document.getElementById(GIFT) ? null : online && new URLSearchParams(location.search).get('g');
+    const id = null;
     if (id && recall(GIFT) === id) return JSON.parse(recall(SETTINGS) ?? 'null');
     const gift = await incoming();
     if (!gift) return null;
@@ -1998,7 +2010,11 @@ void main() {
   const greetingInput = tree?.querySelector('[data-greeting-input]');
   const wish=tree?.querySelector('[data-wish]');
   const defaultWish='愿你平安喜乐，万事胜意';
+  // GitHub Pages 只在 URL 片段中传递祝福语和配色，不读取、上传或覆盖收件人的相册。
+  const linkParams = () => new URLSearchParams(location.hash.length<1200 ? location.hash.slice(1) : '');
+  let shared = linkParams();
   const savedWish=()=>{
+    if(shared.has('wish')) return tidy(shared.get('wish'));
     const saved=tidy(recall(GREETING));
     return saved==='Merry Christmas' ? '' : saved;
   };
@@ -2016,7 +2032,8 @@ void main() {
   };
   greetingInput?.addEventListener('input', () => {
     const text = tidy(greetingInput.value);
-    remember(GREETING, text);
+    if(shared.has('wish')) updateLink(text,tree.dataset.theme,tree.dataset.palette);
+    else remember(GREETING,text);
     showWish(text);
   });
   greetingInput?.addEventListener('keydown', (event) => (event.key === 'Enter' || event.key === 'Escape') && writing(false));
@@ -2048,12 +2065,15 @@ void main() {
     const swatch = validPalette(recall(PALETTE)) ?? colors;
     if (custom && swatch) swatch.split(',').forEach((color, index) => custom.style.setProperty('--c' + index, color));
   };
-  const savedTheme = () => useTheme(recall(THEME), recall(PALETTE));
+  const savedTheme = () => shared.has('wish') ? useTheme(shared.get('theme'), shared.get('colors')) : useTheme(recall(THEME), recall(PALETTE));
+  window.addEventListener('hashchange',()=>{
+    shared=linkParams();showWish(savedWish());savedTheme();
+  });
   savedTheme();
   ready.then(savedTheme);
   const choose = (id, palette) => {
-    remember(THEME, id);
-    if (palette) remember(PALETTE, palette);
+    if(shared.has('wish')) updateLink(savedWish(),id,palette);
+    else {remember(THEME,id);if(palette)remember(PALETTE,palette)}
     useTheme(id, palette);
   };
   for (const pick of picks)
@@ -2222,26 +2242,40 @@ function writeChristmas(el, motion) {
     note('文件已生成，发给对方直接打开就能看到');
   }
 
-  async function shareLink() {
-    note('正在上传这棵树', true);
-    const gift = await pack();
-    if (!gift) return note('先挂上照片或写一句祝福再分享');
-    const body = JSON.stringify(gift);
-    if (body.length > SHARE_LIMIT) return note('照片和视频太大了，去掉几个再分享');
-    const response = await fetch('/api/share', { method: 'POST', headers: { 'content-type': 'application/json' }, body });
-    if (response.status === 413) return note('照片和视频太大了，去掉几个再分享');
-    if (!response.ok) throw new Error('上传失败 ' + response.status);
-    const { id } = await response.json();
-    const url = location.origin + '/?g=' + id;
-    try {
-      await navigator.clipboard.writeText(url);
-      note('链接已复制，30 天内有效，发给对方就能看到');
-    } catch {
-      // 上传太久，浏览器不再允许静默写剪贴板；微信里也常常没有剪贴板权限，交给对方手动复制
-      note('链接 30 天内有效', false);
-      prompt('复制这个链接发给对方', url);
-    }
+  const shareBox=document.getElementById('xm-share-dialog');
+  const linkField=document.getElementById('xm-share-url');
+  const shareInfo=document.getElementById('xm-share-info');
+  function wishURL(message,theme,colors){
+    const url=new URL(location.pathname,location.origin);
+    const params=new URLSearchParams({wish:tidy(message)||defaultWish,theme:themes.includes(theme)?theme:'rose'});
+    if(theme==='custom'&&validPalette(colors))params.set('colors',colors);
+    url.hash=params.toString();
+    return url;
   }
+  function updateLink(message,theme,colors){
+    if(!online)return;
+    const url=wishURL(message,theme,colors);
+    shared=new URLSearchParams(url.hash.slice(1));
+    history.replaceState(null,'',url.href);
+  }
+  function shareLink(){
+    tree.querySelector('#xmas-settings:popover-open')?.hidePopover();
+    document.getElementById('xm-share-wish').textContent=wish.textContent;
+    linkField.value=wishURL(wish.textContent,tree.dataset.theme,tree.dataset.palette).href;
+    shareInfo.textContent='';
+    shareBox.showModal();
+  }
+  shareBox.addEventListener('keydown',e=>e.stopPropagation());
+  shareBox.querySelector('[data-share-close]').onclick=()=>shareBox.close();
+  linkField.onclick=()=>linkField.select();
+  shareBox.querySelector('[data-share-copy]').onclick=async()=>{
+    try{
+      await navigator.clipboard.writeText(linkField.value);
+      shareInfo.textContent='链接已复制';
+    }catch{
+      linkField.focus();linkField.select();shareInfo.textContent='请复制上方选中的链接';
+    }
+  };
 
   let busy = false;
   const run = (task) => async () => {
